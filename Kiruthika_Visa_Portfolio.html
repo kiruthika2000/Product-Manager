@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Mulish:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf8;
+  --ink:#0d0d0d;
+  --ink-mid:#2a2a2a;
+  --ink-light:#6b6b6b;
+  --ink-faint:#b0b0b0;
+  --rule:#e2e2de;
+  --navy:#0a1f3d;
+  --accent:#1a56c4;
+  --accent-light:rgba(26,86,196,.08);
+  --accent-border:rgba(26,86,196,.18);
+  --warm:#f5f4f0;
+  --gold:#c4921a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Mulish',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:rgba(250,250,248,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+  padding:0 72px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-name{
+  font-family:'Libre Baskerville',serif;
+  font-size:.95rem;color:var(--ink);letter-spacing:.01em;
+}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  color:var(--ink-light);text-decoration:none;
+  font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{
+  font-size:.72rem;font-weight:700;color:var(--accent);
+  letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:1.5px solid var(--accent);padding-bottom:1px;
+  text-decoration:none;transition:opacity .2s;
+}
+.nav-cta:hover{opacity:.7;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 72px 80px;
+  border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.hero-layout{display:grid;grid-template-columns:1fr 420px;gap:100px;align-items:center;width:100%;}
+.hero-left{}
+.hero-eyebrow{
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+  opacity:0;animation:up .6s .1s both;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);}
+h1{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(2.6rem,4.5vw,4.2rem);
+  font-weight:400;line-height:1.12;
+  color:var(--ink);letter-spacing:-.01em;
+  margin-bottom:24px;
+  opacity:0;animation:up .7s .18s both;
+}
+h1 em{font-style:italic;color:var(--navy);}
+.hero-desc{
+  font-size:1rem;line-height:1.8;color:var(--ink-light);
+  font-weight:300;max-width:480px;margin-bottom:44px;
+  opacity:0;animation:up .7s .28s both;
+}
+.hero-stats{
+  display:flex;gap:0;margin-bottom:44px;
+  border:1px solid var(--rule);width:fit-content;
+  opacity:0;animation:up .7s .36s both;
+}
+.hs{padding:16px 28px;border-right:1px solid var(--rule);}
+.hs:last-child{border-right:none;}
+.hs-n{font-family:'Libre Baskerville',serif;font-size:1.8rem;color:var(--navy);display:block;line-height:1;}
+.hs-l{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:5px;display:block;}
+.hero-actions{display:flex;gap:12px;opacity:0;animation:up .7s .44s both;}
+.btn-primary{
+  background:var(--navy);color:#fff;
+  padding:13px 28px;font-size:.75rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:background .2s,transform .15s;
+}
+.btn-primary:hover{background:var(--accent);transform:translateY(-2px);}
+.btn-secondary{
+  border:1.5px solid var(--rule);color:var(--ink-mid);
+  padding:12px 28px;font-size:.75rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;
+}
+.btn-secondary:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-2px);}
+
+/* Hero right — profile card */
+.hero-card{
+  background:var(--warm);
+  border:1px solid var(--rule);
+  padding:40px;
+  opacity:0;animation:up .8s .3s both;
+}
+.hc-avatar{
+  width:72px;height:72px;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+  font-family:'Libre Baskerville',serif;
+  font-size:1.5rem;color:#fff;letter-spacing:.02em;
+}
+.hc-name{font-family:'Libre Baskerville',serif;font-size:1.2rem;color:var(--ink);margin-bottom:4px;}
+.hc-title{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;}
+.hc-divider{height:1px;background:var(--rule);margin-bottom:24px;}
+.hc-rows{display:flex;flex-direction:column;gap:12px;}
+.hc-row{display:flex;justify-content:space-between;font-size:.8rem;}
+.hc-key{color:var(--ink-light);}
+.hc-val{color:var(--ink);font-weight:600;text-align:right;}
+.hc-tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:7px;}
+.hc-tag{
+  font-size:.68rem;font-weight:700;letter-spacing:.07em;
+  padding:5px 12px;background:#fff;border:1px solid var(--rule);
+  color:var(--ink-mid);text-transform:uppercase;
+}
+.hc-tag.active{background:var(--accent-light);border-color:var(--accent-border);color:var(--accent);}
+
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTIONS */
+section{padding:88px 72px;}
+.sec-head{margin-bottom:56px;}
+.sec-kicker{
+  font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-kicker::before{content:'';width:20px;height:1px;background:var(--accent);}
+.sec-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.8rem,3vw,2.6rem);
+  font-weight:400;color:var(--ink);line-height:1.2;
+}
+.sec-title em{font-style:italic;color:var(--navy);}
+
+/* ABOUT */
+#about{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.about-body p{font-size:.93rem;line-height:1.9;color:var(--ink-light);margin-bottom:18px;font-weight:300;}
+.about-body p strong{color:var(--ink);font-weight:600;}
+.pillars{margin-top:36px;display:flex;flex-direction:column;gap:0;}
+.pillar{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:18px 0;border-bottom:1px solid var(--rule);
+}
+.pillar:first-child{border-top:1px solid var(--rule);}
+.pillar-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--ink-faint);margin-top:3px;flex-shrink:0;}
+.pillar-title{font-size:.86rem;font-weight:700;color:var(--ink);margin-bottom:3px;}
+.pillar-desc{font-size:.79rem;color:var(--ink-light);line-height:1.6;}
+
+.about-right{display:flex;flex-direction:column;gap:0;}
+.detail-block{padding:28px;border:1px solid var(--rule);margin-bottom:-1px;}
+.db-label{font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-light);margin-bottom:16px;}
+.db-rows{display:flex;flex-direction:column;gap:0;}
+.db-row{
+  display:flex;justify-content:space-between;padding:10px 0;
+  border-bottom:1px solid var(--rule);font-size:.81rem;
+}
+.db-row:last-child{border-bottom:none;}
+.db-k{color:var(--ink-light);}
+.db-v{color:var(--ink);font-weight:600;text-align:right;}
+
+/* PROJECTS */
+#projects{background:var(--bg);}
+.proj-stack{display:flex;flex-direction:column;gap:1px;}
+.proj{
+  display:grid;grid-template-columns:280px 1fr;
+  border:1px solid var(--rule);
+  background:#fff;
+  transition:box-shadow .25s,transform .25s;
+}
+.proj:hover{box-shadow:0 8px 40px rgba(0,0,0,.08);transform:translateY(-2px);}
+.pl{
+  padding:36px 28px;
+  border-right:1px solid var(--rule);
+  background:var(--warm);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.p-idx{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--ink-faint);letter-spacing:.1em;margin-bottom:10px;}
+.pl h3{font-family:'Libre Baskerville',serif;font-size:1.08rem;font-weight:400;color:var(--ink);line-height:1.4;margin-bottom:16px;}
+.p-meta{font-size:.74rem;color:var(--ink-light);line-height:1.7;}
+.p-meta span{display:block;}
+.p-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;}
+.ptag{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--rule);color:var(--ink-mid);}
+.ptag.a{border-color:var(--accent-border);color:var(--accent);background:var(--accent-light);}
+.pr{padding:36px 44px;}
+.pr p{font-size:.88rem;line-height:1.85;color:var(--ink-light);margin-bottom:22px;font-weight:300;}
+.pr-bullets{display:flex;flex-direction:column;gap:10px;}
+.prb{display:flex;gap:14px;font-size:.84rem;color:var(--ink-light);line-height:1.65;}
+.prb::before{content:'—';color:var(--accent);flex-shrink:0;font-weight:700;}
+.prb strong{color:var(--ink);font-weight:600;}
+.pr-metrics{
+  margin-top:24px;padding-top:24px;
+  border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+}
+.prm{padding:12px 0;border-right:1px solid var(--rule);text-align:center;}
+.prm:last-child{border-right:none;}
+.prm-n{font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--navy);display:block;font-weight:700;}
+.prm-l{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;display:block;}
+
+/* SKILLS */
+#skills{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.sg{margin-bottom:32px;}
+.sg-label{
+  font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-light);margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+}
+.skill-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.sc{
+  font-size:.75rem;font-weight:600;color:var(--ink-mid);
+  background:var(--warm);border:1px solid var(--rule);
+  padding:6px 14px;transition:all .2s;cursor:default;letter-spacing:.02em;
+}
+.sc:hover{background:var(--accent-light);border-color:var(--accent-border);color:var(--accent);}
+.sc.k{background:var(--accent-light);border-color:var(--accent-border);color:var(--accent);}
+
+.comp-list{margin-bottom:4px;}
+.comp{margin-bottom:18px;}
+.comp-top{display:flex;justify-content:space-between;margin-bottom:7px;}
+.comp-name{font-size:.82rem;font-weight:600;color:var(--ink);}
+.comp-pct{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--ink-faint);}
+.comp-bar{height:3px;background:var(--rule);overflow:hidden;}
+.comp-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--accent));width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+
+/* EXPERIENCE */
+#experience{background:var(--bg);}
+.tl{padding-left:24px;position:relative;}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:var(--rule);}
+.tl-item{position:relative;margin-bottom:48px;}
+.tl-dot{position:absolute;left:-28px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--navy);}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.tl-role{font-size:.92rem;font-weight:700;color:var(--ink);}
+.tl-co{font-size:.8rem;color:var(--ink-light);margin-top:3px;}
+.tl-period{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--ink-faint);white-space:nowrap;margin-top:2px;}
+.tl-pts{display:flex;flex-direction:column;gap:8px;}
+.tlp{display:flex;gap:14px;font-size:.82rem;color:var(--ink-light);line-height:1.65;}
+.tlp::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px;}
+.tlp strong{color:var(--ink);font-weight:600;}
+
+/* CERTS */
+#certs{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.ce-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.ce-head{font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-light);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--rule);}
+.cert-rows{display:flex;flex-direction:column;gap:0;}
+.cert{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--rule);
+  transition:padding-left .2s;
+}
+.cert:hover{padding-left:6px;}
+.cert:first-child{border-top:1px solid var(--rule);}
+.cert-ico{width:36px;height:36px;background:var(--warm);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.cert h4{font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.cert p{font-size:.72rem;color:var(--ink-light);}
+.cert-status{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--accent);background:var(--accent-light);border:1px solid var(--accent-border);padding:3px 9px;letter-spacing:.08em;flex-shrink:0;}
+
+.edu-entries{display:flex;flex-direction:column;gap:0;}
+.edu{padding:22px 24px;border:1px solid var(--rule);margin-bottom:-1px;transition:background .2s;}
+.edu:hover{background:var(--warm);}
+.edu-deg{font-family:'Libre Baskerville',serif;font-size:.97rem;color:var(--ink);margin-bottom:4px;}
+.edu-school{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:5px;letter-spacing:.03em;}
+.edu-dates{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--ink-faint);}
+.edu-note{font-size:.76rem;color:var(--ink-light);margin-top:8px;line-height:1.6;}
+
+/* CONTACT BANNER */
+.contact-strip{
+  background:var(--navy);padding:64px 72px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cs-left h2{font-family:'Libre Baskerville',serif;font-size:2rem;font-weight:400;color:#fff;margin-bottom:8px;}
+.cs-left p{font-size:.88rem;color:rgba(255,255,255,.5);}
+.cs-btns{display:flex;gap:12px;}
+.btn-white{background:#fff;color:var(--navy);padding:13px 28px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:opacity .2s;}
+.btn-white:hover{opacity:.85;}
+.btn-outline-white{border:1.5px solid rgba(255,255,255,.3);color:#fff;padding:12px 28px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:border-color .2s;}
+.btn-outline-white:hover{border-color:rgba(255,255,255,.7);}
+
+/* FOOTER */
+footer{
+  background:var(--bg);padding:24px 72px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--rule);
+}
+footer p{font-size:.74rem;color:var(--ink-faint);}
+.footer-name{font-family:'Libre Baskerville',serif;font-size:.92rem;color:var(--ink);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}
+
+@media(max-width:960px){
+  nav,section,.hero,.contact-strip,footer{padding-left:24px;padding-right:24px;}
+  .nav-links{display:none;}
+  .hero-layout{grid-template-columns:1fr;}
+  .hero-card{display:none;}
+  .about-grid,.skills-layout,.ce-layout{grid-template-columns:1fr;gap:40px;}
+  .proj{grid-template-columns:1fr;}
+  .pl{border-right:none;border-bottom:1px solid var(--rule);}
+  .contact-strip{flex-direction:column;gap:28px;text-align:center;}
+  footer{flex-direction:column;gap:10px;}
+  .hero-stats{flex-direction:column;}
+  .hs{border-right:none;border-bottom:1px solid var(--rule);}
+  .hs:last-child{border-bottom:none;}
+  .pr-metrics{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Kiruthika Venkatesan</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Education</a></li>
+  </ul>
+  <a href="mailto:kiruthikavenkat2704@gmail.com" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-layout">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Product Manager · Mobile Payments · Platform</div>
+      <h1>Translating platform<br>complexity into<br><em>issuer trust</em> &amp;<br>cardholder value.</h1>
+      <p class="hero-desc">5+ years driving 0-to-1 mobile and digital payment platform products — API, SDK, in-app provisioning, and consumer experience — at the intersection of issuer needs and cardholder expectations.</p>
+      <div class="hero-stats">
+        <div class="hs"><span class="hs-n">5+</span><span class="hs-l">Years PM</span></div>
+        <div class="hs"><span class="hs-n">42%</span><span class="hs-l">Adoption ↑</span></div>
+        <div class="hs"><span class="hs-n">38%</span><span class="hs-l">Issuer Friction ↓</span></div>
+        <div class="hs"><span class="hs-n">3</span><span class="hs-l">0-to-1 Products</span></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#about" class="btn-secondary">About Me</a>
+      </div>
+    </div>
+
+    <div class="hero-card rv">
+      <div class="hc-avatar">KV</div>
+      <div class="hc-name">Kiruthika Venkatesan</div>
+      <div class="hc-title">Product Manager</div>
+      <div class="hc-divider"></div>
+      <div class="hc-rows">
+        <div class="hc-row"><span class="hc-key">Location</span><span class="hc-val">Austin, TX</span></div>
+        <div class="hc-row"><span class="hc-key">Availability</span><span class="hc-val">Open to Offers</span></div>
+        <div class="hc-row"><span class="hc-key">Domain</span><span class="hc-val">Digital Payments</span></div>
+        <div class="hc-row"><span class="hc-key">Email</span><span class="hc-val" style="font-size:.75rem;">kiruthikavenkat2704@gmail.com</span></div>
+        <div class="hc-row"><span class="hc-key">Phone</span><span class="hc-val">720-813-5590</span></div>
+      </div>
+      <div class="hc-tags">
+        <span class="hc-tag active">Mobile API</span>
+        <span class="hc-tag active">SDK</span>
+        <span class="hc-tag active">In-app Provisioning</span>
+        <span class="hc-tag">Issuer Integration</span>
+        <span class="hc-tag">Consumer Experience</span>
+        <span class="hc-tag">0-to-1 Delivery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head">
+    <div class="sec-kicker">Who I Am</div>
+    <h2 class="sec-title">Platform PM with a <em>dual lens</em> —<br>issuer implementation &amp; cardholder experience.</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body rv">
+      <p>I'm a <strong>Product Manager with 5+ years</strong> owning end-to-end delivery of 0-to-1 digital and mobile platform products — spanning API, SDK, web, and in-app provisioning capabilities across iOS, Android, and multiple development methodologies.</p>
+      <p>My approach is <strong>fundamentally dual</strong>. I hold two perspectives simultaneously — the issuer implementing the platform and the cardholder relying on it. This means synthesizing integration pain points, regional consumer behavior differences, and platform performance data into requirements that are both technically executable and experientially meaningful.</p>
+      <p>I've operated across geographies and time zones, leading cross-functional teams through the full SDLC from initial user story through launch, go-to-market readiness, and post-launch observability. I believe <strong>every platform decision is ultimately a consumer experience decision</strong>.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-num">01</div><div><div class="pillar-title">Mobile Enablement Platform</div><div class="pillar-desc">API, SDK, in-app provisioning, web capabilities across iOS/Android and multiple OS</div></div></div>
+        <div class="pillar"><div class="pillar-num">02</div><div><div class="pillar-title">Issuer Integration & Empathy</div><div class="pillar-desc">Reducing friction, improving observability, testability, and integration clarity</div></div></div>
+        <div class="pillar"><div class="pillar-num">03</div><div><div class="pillar-title">Consumer Experience Thinking</div><div class="pillar-desc">Downstream cardholder impact assessment for every platform decision</div></div></div>
+        <div class="pillar"><div class="pillar-num">04</div><div><div class="pillar-title">Global Cross-functional Delivery</div><div class="pillar-desc">Time zone flexibility, regional issuer constraints, multi-team Agile SDLC</div></div></div>
+      </div>
+    </div>
+    <div class="rv d1">
+      <div class="detail-block">
+        <div class="db-label">Contact &amp; Status</div>
+        <div class="db-rows">
+          <div class="db-row"><span class="db-k">Email</span><span class="db-v" style="font-size:.76rem;">kiruthikavenkat2704@gmail.com</span></div>
+          <div class="db-row"><span class="db-k">Phone</span><span class="db-v">720-813-5590</span></div>
+          <div class="db-row"><span class="db-k">Location</span><span class="db-v">Austin, TX</span></div>
+          <div class="db-row"><span class="db-k">Role Target</span><span class="db-v">Product Manager</span></div>
+          <div class="db-row"><span class="db-k">Status</span><span class="db-v">Open to Offers</span></div>
+          <div class="db-row"><span class="db-k">Work Model</span><span class="db-v">Hybrid · Global</span></div>
+        </div>
+      </div>
+      <div class="detail-block">
+        <div class="db-label">Domain Expertise</div>
+        <div class="db-rows">
+          <div class="db-row"><span class="db-k">Platform</span><span class="db-v">API · SDK · In-app Provisioning</span></div>
+          <div class="db-row"><span class="db-k">Payments</span><span class="db-v">Mobile · Digital · Commerce</span></div>
+          <div class="db-row"><span class="db-k">Clients</span><span class="db-v">Issuers · Global Teams</span></div>
+          <div class="db-row"><span class="db-k">Delivery</span><span class="db-v">0-to-1 · Agile · SDLC</span></div>
+          <div class="db-row"><span class="db-k">UX Collaboration</span><span class="db-v">Wireframes · Prototypes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-head">
+    <div class="sec-kicker">Selected Work</div>
+    <h2 class="sec-title">Products built.<br><em>Outcomes delivered.</em></h2>
+  </div>
+  <div class="proj-stack">
+
+    <div class="proj rv">
+      <div class="pl">
+        <div>
+          <div class="p-idx">01 / PROJECT</div>
+          <h3>Mobile Enablement Platform — API, SDK &amp; In-App Provisioning</h3>
+          <div class="p-meta">
+            <span>Duration — 18 Months</span>
+            <span>Role — Product Manager</span>
+            <span>Domain — Digital Payments / FinTech</span>
+          </div>
+        </div>
+        <div class="p-tags">
+          <span class="ptag a">Mobile API</span>
+          <span class="ptag a">SDK</span>
+          <span class="ptag a">In-app Provisioning</span>
+          <span class="ptag">Issuer Integration</span>
+          <span class="ptag">Observability</span>
+          <span class="ptag">Go-to-Market</span>
+        </div>
+      </div>
+      <div class="pr">
+        <p>Owned 0-to-1 product strategy for a mobile enablement platform spanning API, SDK, web, and in-app provisioning capabilities across iOS, Android, and multiple operating systems — directly analogous to Visa Digital Enablement SDK and In-App Provisioning API.</p>
+        <div class="pr-bullets">
+          <div class="prb">Authored <strong>50+ user stories, acceptance criteria, and UX wireframes</strong> in collaboration with UI/UX design teams, aligned to issuer integration requirements and cardholder behavioral patterns across 3 regional markets</div>
+          <div class="prb">Served as <strong>subject matter expert for mobile enablement platform</strong> — defined issuer integration clarity patterns reducing onboarding friction by 38% and improving downstream consumer session reliability by 30%</div>
+          <div class="prb">Defined platform improvement roadmap targeting <strong>observability, testability, and resiliency</strong> across multiple development methodologies — improved observability by 40%, reduced defect leakage by 32%, accelerated issuer implementation speed by 28%</div>
+          <div class="prb">Built <strong>go-to-market and commercialization playbooks</strong> ensuring issuer readiness — coordinated regional product teams across time zones with sensitivity to regional issuer constraints and local consumer behavior differences</div>
+          <div class="prb">Championed <strong>consumer-centric platform thinking</strong> — introduced downstream consumer impact assessments; collaborated with UI/UX teams on prototypes and demos; improved cardholder-facing reliability by 33%</div>
+        </div>
+        <div class="pr-metrics">
+          <div class="prm"><span class="prm-n">38%</span><span class="prm-l">Issuer Friction ↓</span></div>
+          <div class="prm"><span class="prm-n">42%</span><span class="prm-l">Adoption ↑</span></div>
+          <div class="prm"><span class="prm-n">40%</span><span class="prm-l">Observability ↑</span></div>
+          <div class="prm"><span class="prm-n">30%</span><span class="prm-l">Reliability ↑</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj rv d1">
+      <div class="pl">
+        <div>
+          <div class="p-idx">02 / PROJECT</div>
+          <h3>Digital Commerce Platform — Issuer Integration &amp; Consumer Experience</h3>
+          <div class="p-meta">
+            <span>Duration — 12 Months</span>
+            <span>Role — Senior Product Manager</span>
+            <span>Domain — Mobile Banking / Digital Payments</span>
+          </div>
+        </div>
+        <div class="p-tags">
+          <span class="ptag a">Digital Commerce</span>
+          <span class="ptag a">Consumer Experience</span>
+          <span class="ptag">UI/UX Collaboration</span>
+          <span class="ptag">Regional Strategy</span>
+          <span class="ptag">Client Enablement</span>
+        </div>
+      </div>
+      <div class="pr">
+        <p>Led 0-to-1 delivery of a digital commerce platform with deep sensitivity to regional issuer constraints and local consumer behavior differences — ensuring every platform decision translated to a reliable, intuitive cardholder experience.</p>
+        <div class="pr-bullets">
+          <div class="prb">Defined global product strategy and authored <strong>user stories, acceptance criteria, and UX documentation</strong> — partnered with UI/UX design teams to build consumer-centric prototypes and demos aligned with issuer and cardholder behavioral patterns</div>
+          <div class="prb">Translated complex <strong>payment processing and mobile platform concepts into actionable issuer recommendations</strong> — synthesized cardholder behavior insights, issuer constraints, and regional customer differences into prioritized product requirements</div>
+          <div class="prb">Coordinated cross-functional regional teams across geographies and time zones on <strong>requirement definition, execution, and client enablement</strong> — ensuring issuer readiness and clear consumer-facing value communication</div>
+          <div class="prb">Delivered <strong>measurable improvement in consumer-facing reliability, immediacy, and simplicity</strong> — reduced issuer integration time by 35% and accelerated feature adoption by 28% across multiple markets</div>
+        </div>
+        <div class="pr-metrics">
+          <div class="prm"><span class="prm-n">33%</span><span class="prm-l">Consumer Reliability ↑</span></div>
+          <div class="prm"><span class="prm-n">35%</span><span class="prm-l">Integration Time ↓</span></div>
+          <div class="prm"><span class="prm-n">28%</span><span class="prm-l">Adoption ↑</span></div>
+          <div class="prm"><span class="prm-n">42%</span><span class="prm-l">Rework ↓</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj rv d2">
+      <div class="pl">
+        <div>
+          <div class="p-idx">03 / PROJECT</div>
+          <h3>Platform Observability &amp; Testability Modernization</h3>
+          <div class="p-meta">
+            <span>Duration — 8 Months</span>
+            <span>Role — Product Manager</span>
+            <span>Domain — Platform Engineering</span>
+          </div>
+        </div>
+        <div class="p-tags">
+          <span class="ptag a">Observability</span>
+          <span class="ptag a">Testability</span>
+          <span class="ptag">Platform Resiliency</span>
+          <span class="ptag">Multi-team Delivery</span>
+          <span class="ptag">Developer Experience</span>
+        </div>
+      </div>
+      <div class="pr">
+        <p>Strengthened and scaled platform capabilities to support faster product implementations, improved observability, and greater testability across multiple teams, services, and development methodologies.</p>
+        <div class="pr-bullets">
+          <div class="prb">Defined platform roadmap targeting <strong>observability, resiliency, and integration clarity</strong> — advocated for improvements that reduce issuer friction and ensure core services perform reliably once they reach cardholders</div>
+          <div class="prb">Partnered with engineering across <strong>multiple services and development methodologies</strong> to implement testing frameworks and monitoring — reduced cross-team defect leakage by 32% and improved platform reliability</div>
+          <div class="prb">Built <strong>integration contract documentation and platform capability narratives</strong> — reduced issuer implementation ambiguity by 35% and improved developer experience across multi-team services</div>
+          <div class="prb">Balanced <strong>issuer needs with consumer-centric thinking</strong> — anticipated how platform choices impact downstream cardholder journeys, ensuring reliability, immediacy, and simplicity at the point of cardholder interaction</div>
+        </div>
+        <div class="pr-metrics">
+          <div class="prm"><span class="prm-n">40%</span><span class="prm-l">Observability ↑</span></div>
+          <div class="prm"><span class="prm-n">32%</span><span class="prm-l">Defect Leakage ↓</span></div>
+          <div class="prm"><span class="prm-n">35%</span><span class="prm-l">Ambiguity ↓</span></div>
+          <div class="prm"><span class="prm-n">28%</span><span class="prm-l">Impl. Speed ↑</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-head">
+    <div class="sec-kicker">Capabilities</div>
+    <h2 class="sec-title">Technical &amp; product<br><em>depth across the stack.</em></h2>
+  </div>
+  <div class="skills-layout">
+    <div class="rv">
+      <div class="sg">
+        <div class="sg-label">Product Management</div>
+        <div class="skill-chips">
+          <span class="sc k">0-to-1 Product Delivery</span>
+          <span class="sc k">User Stories &amp; Acceptance Criteria</span>
+          <span class="sc k">Roadmap Strategy</span>
+          <span class="sc k">Requirement Definition</span>
+          <span class="sc">Go-to-Market</span>
+          <span class="sc">Client Enablement</span>
+          <span class="sc">Commercialization</span>
+        </div>
+      </div>
+      <div class="sg">
+        <div class="sg-label">Mobile &amp; Digital Platform</div>
+        <div class="skill-chips">
+          <span class="sc k">Mobile API</span>
+          <span class="sc k">SDK</span>
+          <span class="sc k">In-app Provisioning</span>
+          <span class="sc k">Web Platform</span>
+          <span class="sc">iOS / Android</span>
+          <span class="sc">Digital Banking</span>
+          <span class="sc">Digital Commerce App</span>
+        </div>
+      </div>
+      <div class="sg">
+        <div class="sg-label">Payments &amp; Fintech</div>
+        <div class="skill-chips">
+          <span class="sc k">Payment Processing</span>
+          <span class="sc k">Issuer Integration</span>
+          <span class="sc k">Mobile Enablement</span>
+          <span class="sc">Digital Payments</span>
+          <span class="sc">Consumer Experience</span>
+          <span class="sc">Cardholder Journey</span>
+        </div>
+      </div>
+    </div>
+    <div class="rv d1">
+      <div class="sg">
+        <div class="sg-label">Competency Levels</div>
+        <div class="comp-list">
+          <div class="comp"><div class="comp-top"><span class="comp-name">Mobile Platform Product Management</span><span class="comp-pct">97%</span></div><div class="comp-bar"><div class="comp-fill" data-w="97"></div></div></div>
+          <div class="comp"><div class="comp-top"><span class="comp-name">Issuer Integration &amp; Empathy</span><span class="comp-pct">95%</span></div><div class="comp-bar"><div class="comp-fill" data-w="95"></div></div></div>
+          <div class="comp"><div class="comp-top"><span class="comp-name">User Stories &amp; Acceptance Criteria</span><span class="comp-pct">96%</span></div><div class="comp-bar"><div class="comp-fill" data-w="96"></div></div></div>
+          <div class="comp"><div class="comp-top"><span class="comp-name">Consumer-Centric Platform Thinking</span><span class="comp-pct">94%</span></div><div class="comp-bar"><div class="comp-fill" data-w="94"></div></div></div>
+          <div class="comp"><div class="comp-top"><span class="comp-name">Cross-functional Global Leadership</span><span class="comp-pct">93%</span></div><div class="comp-bar"><div class="comp-fill" data-w="93"></div></div></div>
+          <div class="comp"><div class="comp-top"><span class="comp-name">Go-to-Market &amp; Commercialization</span><span class="comp-pct">91%</span></div><div class="comp-bar"><div class="comp-fill" data-w="91"></div></div></div>
+        </div>
+      </div>
+      <div class="sg">
+        <div class="sg-label">UX, Analytics &amp; Delivery</div>
+        <div class="skill-chips">
+          <span class="sc k">UX Wireframes</span>
+          <span class="sc k">Prototyping &amp; Demos</span>
+          <span class="sc">A/B Testing</span>
+          <span class="sc">Observability</span>
+          <span class="sc">KPI Frameworks</span>
+          <span class="sc">Agile / SAFe</span>
+          <span class="sc">SQL</span>
+          <span class="sc">Amplitude</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-head">
+    <div class="sec-kicker">Career Journey</div>
+    <h2 class="sec-title">Where I have<br><em>built &amp; led.</em></h2>
+  </div>
+  <div class="tl rv">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-top">
+        <div><div class="tl-role">Product Manager — Digital Platform &amp; Mobile Enablement</div><div class="tl-co">FINRA, USA</div></div>
+        <div class="tl-period">May 2025 – Sep 2025</div>
+      </div>
+      <div class="tl-pts">
+        <div class="tlp">Owned global product strategy for mobile <strong>API, SDK, and in-app provisioning</strong> across iOS, Android, and web — authored 50+ user stories, acceptance criteria, and UX wireframes; reduced issuer integration time by <strong>38%</strong> and improved platform feature adoption by <strong>42%</strong> across 3 regional markets</div>
+        <div class="tlp">Served as <strong>subject matter expert for mobile enablement platform</strong> — synthesized issuer integration pain points into prioritized requirements; reduced issuer friction by 35%, improved consumer session reliability by 30%</div>
+        <div class="tlp">Defined platform roadmap targeting <strong>observability, testability, and resiliency</strong> — improved observability by 40%, reduced cross-team defect leakage by 32%, accelerated issuer implementation speed by 28%</div>
+        <div class="tlp">Led <strong>go-to-market and commercialization execution</strong> — developed issuer readiness playbooks, coordinated regional teams across time zones; improved readiness scores by 35%, accelerated new capability adoption by 28%</div>
+        <div class="tlp">Championed <strong>consumer-centric platform thinking</strong> — introduced downstream consumer impact assessments; collaborated with UI/UX teams on prototypes and demos; improved cardholder-facing reliability by 33%</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-top">
+        <div><div class="tl-role">Senior Product Manager — Digital Payments &amp; API Platform</div><div class="tl-co">Cognizant Technology Solutions</div></div>
+        <div class="tl-period">Jul 2021 – Aug 2024</div>
+      </div>
+      <div class="tl-pts">
+        <div class="tlp">Delivered <strong>0-to-1 digital payment platform products</strong> — owned end-to-end product lifecycle including requirement definition, user story authoring, acceptance criteria, sprint execution, and launch readiness; improved delivery predictability by 40%, enabled 3 new issuer integrations</div>
+        <div class="tlp">Translated complex <strong>payment processing and mobile platform concepts into actionable issuer recommendations</strong> — synthesized cardholder behavior insights and regional consumer differences; improved stakeholder alignment by 35%, reduced rework by 42%</div>
+        <div class="tlp">Partnered with <strong>UI/UX design teams on prototypes and demos</strong> for mobile banking features — ensured designs reflected issuer integration patterns and consumer behavioral expectations across multiple geographies; improved UAT pass rates by 30%</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-top">
+        <div><div class="tl-role">Product Analyst — Mobile &amp; Digital Platform</div><div class="tl-co">Cognizant Technology Solutions</div></div>
+        <div class="tl-period">Jul 2020 – Jul 2021</div>
+      </div>
+      <div class="tl-pts">
+        <div class="tlp">Authored <strong>user stories, acceptance criteria, and UX documentation</strong> for mobile digital banking features — translated business requirements into platform specifications; improved requirements clarity by 30% and reduced feature rework by 25%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS & EDUCATION -->
+<section id="certs">
+  <div class="sec-head">
+    <div class="sec-kicker">Credentials</div>
+    <h2 class="sec-title">Education &amp;<br><em>Certifications.</em></h2>
+  </div>
+  <div class="ce-layout">
+    <div class="rv">
+      <div class="ce-head">Certifications</div>
+      <div class="cert-rows">
+        <div class="cert"><div class="cert-ico">🤖</div><div><h4>Salesforce Certified AI Associate</h4><p>Salesforce · Active</p></div><span class="cert-status">Active</span></div>
+        <div class="cert"><div class="cert-ico">☁️</div><div><h4>AWS Certified Cloud Practitioner</h4><p>Amazon Web Services · Active</p></div><span class="cert-status">Active</span></div>
+        <div class="cert"><div class="cert-ico">📋</div><div><h4>Product Management – SAFe Agile</h4><p>Scaled Agile Framework · Active</p></div><span class="cert-status">Active</span></div>
+        <div class="cert"><div class="cert-ico">⚙️</div><div><h4>Salesforce Administrator ADM 201</h4><p>Salesforce · Active</p></div><span class="cert-status">Active</span></div>
+        <div class="cert"><div class="cert-ico">🔄</div><div><h4>GitLab CI/CD Certified</h4><p>GitLab · Active</p></div><span class="cert-status">Active</span></div>
+      </div>
+    </div>
+    <div class="rv d1">
+      <div class="ce-head">Education</div>
+      <div class="edu-entries">
+        <div class="edu">
+          <div class="edu-deg">Master of Science — Information Technology</div>
+          <div class="edu-school">University of Denver</div>
+          <div class="edu-dates">Aug 2024 — May 2026</div>
+          <div class="edu-note">Advanced study in AI systems, digital platform strategy, enterprise architecture, and emerging technology.</div>
+        </div>
+        <div class="edu">
+          <div class="edu-deg">Bachelor of Engineering — Computer Science</div>
+          <div class="edu-school">Anna University</div>
+          <div class="edu-dates">Aug 2017 — May 2021</div>
+          <div class="edu-note">Foundation in software engineering, algorithms, distributed systems, and data structures.</div>
+        </div>
+        <div class="edu">
+          <div class="edu-deg">Continuous Learning — Payments &amp; Mobile</div>
+          <div class="edu-school">Digital Payments · Issuer Technology · Mobile UX</div>
+          <div class="edu-dates">2021 — Present</div>
+          <div class="edu-note">Active study in mobile payments, issuer integration patterns, cardholder experience design, and payment platform architecture.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-strip" id="contact">
+  <div class="cs-left">
+    <h2>Let's build what comes next<br>in mobile payments.</h2>
+    <p>Product Manager · Mobile Enablement · Digital Payments · Austin, TX</p>
+  </div>
+  <div class="cs-btns">
+    <a href="mailto:kiruthikavenkat2704@gmail.com" class="btn-white">Send Email</a>
+    <a href="tel:7208135590" class="btn-outline-white">720-813-5590</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-name">Kiruthika Venkatesan</div>
+  <p>Product Manager · Austin, TX · kiruthikavenkat2704@gmail.com</p>
+  <p>© 2025</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),i*60);});
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const bio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.querySelectorAll('.comp-fill').forEach(b=>b.style.width=b.dataset.w+'%');
+  });
+},{threshold:.25});
+document.querySelectorAll('.comp-list').forEach(s=>bio.observe(s));
+
+const secs=document.querySelectorAll('section[id],div[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id;});
+  nls.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--accent)':'';});
+},{passive:true});
+</script>
+</body>
+</html>
